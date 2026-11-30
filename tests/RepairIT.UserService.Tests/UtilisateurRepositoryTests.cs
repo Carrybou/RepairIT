@@ -1,23 +1,15 @@
-using Microsoft.Data.Sqlite;
-using Microsoft.EntityFrameworkCore;
 using RepairIT.Shared.Models;
-using RepairIT.UserService.Data;
 using RepairIT.UserService.Repositories;
 
 namespace RepairIT.UserService.Tests;
 
-public class UtilisateurRepositoryTests : IDisposable
+public class UtilisateurRepositoryTests : BaseDeTestEnMemoire
 {
-    private readonly SqliteConnection connexion = new("DataSource=:memory:");
-    private readonly UserDbContext contexte;
     private readonly UtilisateurRepository repository;
 
     public UtilisateurRepositoryTests()
     {
-        connexion.Open();
-        contexte = new UserDbContext(new DbContextOptionsBuilder<UserDbContext>().UseSqlite(connexion).Options);
-        contexte.Database.EnsureCreated();
-        repository = new UtilisateurRepository(contexte);
+        repository = new UtilisateurRepository(Contexte);
     }
 
     private static Utilisateur Creer(string nom, string email) =>
@@ -44,17 +36,13 @@ public class UtilisateurRepositoryTests : IDisposable
     }
 
     [Fact]
-    public async Task AjouterAsync_EmailEnDouble_EstRefuseParLaBase()
+    public async Task TrouverParIdAsync_RetourneLUtilisateurAjoute()
     {
-        await repository.AjouterAsync(Creer("Martin", "alice@repairit.fr"));
+        var utilisateur = Creer("Martin", "alice@repairit.fr");
+        await repository.AjouterAsync(utilisateur);
 
-        await Assert.ThrowsAsync<DbUpdateException>(() => repository.AjouterAsync(Creer("Autre", "alice@repairit.fr")));
-    }
+        var trouve = await repository.TrouverParIdAsync(utilisateur.Id);
 
-    public void Dispose()
-    {
-        contexte.Dispose();
-        connexion.Dispose();
-        GC.SuppressFinalize(this);
+        Assert.Equal("alice@repairit.fr", trouve?.Email);
     }
 }

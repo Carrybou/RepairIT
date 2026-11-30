@@ -1,9 +1,16 @@
 #!/usr/bin/env bash
-# Lance tous les projets RepairIT (macOS / Linux). Ctrl+C arrête l'ensemble des services.
+# Lance tous les projets RepairIT (macOS / Linux) après avoir démarré PostgreSQL dans Docker.
+# Ctrl+C arrête l'ensemble des services .NET ; PostgreSQL continue de tourner (docker compose down pour l'arrêter).
 set -euo pipefail
 cd "$(dirname "$0")"
 
-PROJETS=(CatalogService UserService RepairService SalesService AuthentificationService Client)
+PROJETS=(CatalogService UserService CustomerService RepairService SalesService AuthentificationService Client)
+
+echo "Démarrage de PostgreSQL (Docker)..."
+if ! docker compose up -d --wait postgres; then
+    echo "PostgreSQL n'a pas pu démarrer : vérifiez que Docker est lancé." >&2
+    exit 1
+fi
 
 echo "Compilation de la solution..."
 dotnet build RepairIT.sln
@@ -23,7 +30,8 @@ cat <<INFO
   Front Blazor           : http://localhost:5000
   Catalogue (Swagger)    : http://localhost:5101/swagger
   Utilisateurs (Swagger) : http://localhost:5102/swagger
-  Réparations            : http://localhost:5103/health
+  Réparations (Swagger)  : http://localhost:5103/swagger
+  Clients (Swagger)      : http://localhost:5106/swagger
   Ventes                 : http://localhost:5104/health
   Authentification       : http://localhost:5105/health
 

@@ -2,7 +2,7 @@ using RepairIT.CatalogService.Repositories;
 
 namespace RepairIT.CatalogService.Tests;
 
-public class OrdinateurRepositoryTests : BaseDeTestSqlite
+public class OrdinateurRepositoryTests : BaseDeTestEnMemoire
 {
     private readonly OrdinateurRepository repository;
 
