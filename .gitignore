@@ -16,11 +16,6 @@
 .DS_Store
 Thumbs.db
 
-# Bases SQLite générées au démarrage
-*.db
-*.db-shm
-*.db-wal
-
 # Journaux du script start-all.sh
 logs/
 

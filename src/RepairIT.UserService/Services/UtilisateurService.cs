@@ -26,7 +26,7 @@ public class UtilisateurService(
             Prenom = requete.Prenom.Trim(),
             Email = NormaliserEmail(requete.Email),
             Role = requete.Role,
-            // Pas de Keycloak en V1 : valeur par défaut lue dans appsettings.json.
+            // Pas encore de Keycloak (prévu en V5) : valeur par défaut lue dans appsettings.json.
             UserKeycloak = options.Value.UserKeycloakParDefaut,
             DateCreation = horloge.GetUtcNow().UtcDateTime
         };

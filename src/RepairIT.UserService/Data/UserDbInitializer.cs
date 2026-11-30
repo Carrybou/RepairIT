@@ -6,7 +6,7 @@ using RepairIT.UserService.Options;
 
 namespace RepairIT.UserService.Data;
 
-/// <summary>Crée la base si besoin et y insère 1 administrateur et 4 gestionnaires lorsqu'elle est vide.</summary>
+/// <summary>Applique les migrations EF Core puis insère 1 administrateur et 4 gestionnaires lorsque la base est vide.</summary>
 public class UserDbInitializer(
     UserDbContext context,
     IOptions<UtilisateurOptions> options,
@@ -14,8 +14,13 @@ public class UserDbInitializer(
 {
     public async Task InitialiserAsync()
     {
-        await context.Database.EnsureCreatedAsync();
+        // Crée la base si elle n'existe pas et la met au niveau de la dernière migration.
+        await context.Database.MigrateAsync();
+        await InsererDonneesDeDemonstrationAsync();
+    }
 
+    public async Task InsererDonneesDeDemonstrationAsync()
+    {
         if (await context.Utilisateurs.AnyAsync())
         {
             logger.LogInformation("Utilisateurs déjà initialisés, aucune donnée ajoutée");

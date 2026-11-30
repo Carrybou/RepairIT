@@ -4,13 +4,18 @@ using RepairIT.Shared.Models;
 
 namespace RepairIT.CatalogService.Data;
 
-/// <summary>Crée la base si besoin et y insère un catalogue de démonstration lorsqu'elle est vide.</summary>
+/// <summary>Applique les migrations EF Core puis insère un catalogue de démonstration lorsque la base est vide.</summary>
 public class CatalogDbInitializer(CatalogDbContext context, ILogger<CatalogDbInitializer> logger)
 {
     public async Task InitialiserAsync()
     {
-        await context.Database.EnsureCreatedAsync();
+        // Crée la base si elle n'existe pas et la met au niveau de la dernière migration.
+        await context.Database.MigrateAsync();
+        await InsererDonneesDeDemonstrationAsync();
+    }
 
+    public async Task InsererDonneesDeDemonstrationAsync()
+    {
         if (await context.Ordinateurs.AnyAsync())
         {
             logger.LogInformation("Catalogue déjà initialisé, aucune donnée ajoutée");
