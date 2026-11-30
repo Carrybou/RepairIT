@@ -1,10 +1,14 @@
-// Squelette du microservice : les fonctionnalités métier arrivent en V2 (voir README).
+using RepairIT.RepairService.Extensions;
+
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddControllers();
 builder.Services.AddOpenApi();
-builder.Services.AddHealthChecks();
+builder.Services.AjouterGestionReparations(builder.Configuration);
 
 var app = builder.Build();
+
+await app.InitialiserBaseDeDonneesAsync();
 
 if (app.Environment.IsDevelopment())
 {
@@ -12,6 +16,6 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "RepairIT - Réparations"));
 }
 
-app.MapHealthChecks("/health");
+app.MapControllers();
 
 app.Run();

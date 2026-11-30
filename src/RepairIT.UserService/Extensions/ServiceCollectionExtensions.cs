@@ -11,7 +11,7 @@ public static class ServiceCollectionExtensions
     public static IServiceCollection AjouterGestionUtilisateurs(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddDbContext<UserDbContext>(options =>
-            options.UseSqlite(configuration.GetConnectionString("UserDb")));
+            options.UseNpgsql(configuration.GetConnectionString("UserDb")));
 
         services.Configure<UtilisateurOptions>(configuration.GetSection(UtilisateurOptions.Section));
         // TimeProvider injecté plutôt que DateTime.UtcNow : les dates deviennent contrôlables dans les tests.
