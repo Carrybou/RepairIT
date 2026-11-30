@@ -10,7 +10,7 @@ public static class ServiceCollectionExtensions
     public static IServiceCollection AjouterCatalogue(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddDbContext<CatalogDbContext>(options =>
-            options.UseSqlite(configuration.GetConnectionString("CatalogDb")));
+            options.UseNpgsql(configuration.GetConnectionString("CatalogDb")));
 
         // TimeProvider injecté plutôt que DateTime.UtcNow : les dates deviennent contrôlables dans les tests.
         services.AddSingleton(TimeProvider.System);
