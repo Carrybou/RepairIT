@@ -1,5 +1,5 @@
 # Infrastructure locale de RepairIT : un conteneur PostgreSQL qui héberge une base par microservice
-# (repairit_catalog, repairit_users, repairit_customers, repairit_repairs). Les bases et leurs tables
+# (repairit_catalog, repairit_users, repairit_customers, repairit_repairs, repairit_sales). Les bases et leurs tables
 # sont créées par les migrations EF Core au démarrage de chaque service.
 services:
   postgres:

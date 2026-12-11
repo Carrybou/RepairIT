@@ -23,7 +23,7 @@ echo  Catalogue (Swagger)    : http://localhost:5101/swagger
 echo  Utilisateurs (Swagger) : http://localhost:5102/swagger
 echo  Reparations (Swagger)  : http://localhost:5103/swagger
 echo  Clients (Swagger)      : http://localhost:5106/swagger
-echo  Ventes                 : http://localhost:5104/health
+echo  Ventes (Swagger)       : http://localhost:5104/swagger
 echo  Authentification       : http://localhost:5105/health
 echo.
 echo Fermez les fenetres ouvertes pour arreter les services.
