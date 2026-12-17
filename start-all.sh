@@ -32,7 +32,7 @@ cat <<INFO
   Utilisateurs (Swagger) : http://localhost:5102/swagger
   Réparations (Swagger)  : http://localhost:5103/swagger
   Clients (Swagger)      : http://localhost:5106/swagger
-  Ventes                 : http://localhost:5104/health
+  Ventes (Swagger)       : http://localhost:5104/swagger
   Authentification       : http://localhost:5105/health
 
 Ctrl+C pour tout arrêter.
