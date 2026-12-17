@@ -24,3 +24,6 @@ TestResults/
 CoverageReport/
 *.trx
 coverage*.xml
+
+# Bases SQLite locales (reliquats de la V1, la solution utilise PostgreSQL)
+*.db
